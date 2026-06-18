@@ -1,0 +1,166 @@
+{
+  "presets": [
+    {
+      "id": "archiveGold",
+      "name": "黑金档案终端",
+      "description": "默认风格。暗色、金色结构线、档案卡、鼠标扫描。",
+      "theme": {
+        "background": "#070A0F",
+        "surface": "#111722",
+        "surface2": "#171F2B",
+        "primary": "#F5B642",
+        "secondary": "#4FA3FF",
+        "danger": "#D94A38",
+        "text": "#F2E8D5",
+        "muted": "#8A8F98",
+        "radius": 24,
+        "gridOpacity": 0.24,
+        "noiseOpacity": 0.14
+      },
+      "interactions": {
+        "cursorStyle": "hud-ring",
+        "cardHover": "archive-open",
+        "buttonEffect": "magnetic-shine",
+        "motionIntensity": "standard"
+      }
+    },
+    {
+      "id": "blueLab",
+      "name": "冷蓝结构实验室",
+      "description": "适合现代工程和科技解构。蓝色 HUD、数据面板、网格响应。",
+      "theme": {
+        "background": "#050A12",
+        "surface": "#0D1726",
+        "surface2": "#102033",
+        "primary": "#4FA3FF",
+        "secondary": "#66F6FF",
+        "danger": "#FF5D5D",
+        "text": "#E8F4FF",
+        "muted": "#86A5C2",
+        "radius": 20,
+        "gridOpacity": 0.32,
+        "noiseOpacity": 0.1
+      },
+      "interactions": {
+        "cursorStyle": "crosshair",
+        "cardHover": "data-panel",
+        "buttonEffect": "magnetic-shine",
+        "motionIntensity": "enhanced"
+      }
+    },
+    {
+      "id": "ancientMuseum",
+      "name": "古工档案馆",
+      "description": "适合古建筑、城防和水利。暖棕、纸纹、低速动效。",
+      "theme": {
+        "background": "#120E0A",
+        "surface": "#1C1510",
+        "surface2": "#281C13",
+        "primary": "#D7A15B",
+        "secondary": "#A07C4A",
+        "danger": "#B5533A",
+        "text": "#F4E2C2",
+        "muted": "#9C8A72",
+        "radius": 26,
+        "gridOpacity": 0.18,
+        "noiseOpacity": 0.22
+      },
+      "interactions": {
+        "cursorStyle": "soft-lamp",
+        "cardHover": "archive-open",
+        "buttonEffect": "soft-shine",
+        "motionIntensity": "light"
+      }
+    },
+    {
+      "id": "battleMap",
+      "name": "历史沙盘推演",
+      "description": "适合战场、地图和路线推演。暗红、沙盘线条、地图标记。",
+      "theme": {
+        "background": "#0D0808",
+        "surface": "#181010",
+        "surface2": "#231616",
+        "primary": "#E45B3D",
+        "secondary": "#F5B642",
+        "danger": "#FF3131",
+        "text": "#F2D8C9",
+        "muted": "#9A7C72",
+        "radius": 18,
+        "gridOpacity": 0.26,
+        "noiseOpacity": 0.16
+      },
+      "interactions": {
+        "cursorStyle": "map-target",
+        "cardHover": "route-trace",
+        "buttonEffect": "magnetic-shine",
+        "motionIntensity": "standard"
+      }
+    },
+    {
+      "id": "minimalPortfolio",
+      "name": "极简高级作品集",
+      "description": "适合对外合作展示。大图、少文字、轻微悬浮。",
+      "theme": {
+        "background": "#090909",
+        "surface": "#151515",
+        "surface2": "#1E1E1E",
+        "primary": "#FFFFFF",
+        "secondary": "#C8C8C8",
+        "danger": "#A6A6A6",
+        "text": "#F5F5F5",
+        "muted": "#9E9E9E",
+        "radius": 30,
+        "gridOpacity": 0.08,
+        "noiseOpacity": 0.05
+      },
+      "interactions": {
+        "cursorStyle": "dot",
+        "cardHover": "minimal-float",
+        "buttonEffect": "minimal",
+        "motionIntensity": "light"
+      }
+    }
+  ],
+  "componentStyles": [
+    "outline",
+    "solid",
+    "glow",
+    "archive",
+    "minimal",
+    "cover"
+  ],
+  "sizes": [
+    "normal",
+    "wide",
+    "large",
+    "full"
+  ],
+  "hoverModes": [
+    "archive-open",
+    "scan",
+    "image-zoom",
+    "data-panel",
+    "route-trace",
+    "minimal-float"
+  ],
+  "elephantTypes": [
+    "command",
+    "archive",
+    "guide",
+    "engineer",
+    "researcher",
+    "messenger",
+    "myth"
+  ],
+  "elephantModes": [
+    "formal",
+    "fun",
+    "minimal"
+  ],
+  "elephantCursorModes": [
+    "off",
+    "elephant-scan",
+    "elephant-dot",
+    "normal-scan"
+  ]
+}

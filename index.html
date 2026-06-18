@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>象构研究所｜象主题互动档案终端</title>
+  <meta name="description" content="象构研究所官方网站：无脸 3D 科普、工程解构、历史结构推演、古工结构解释视频。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="xg-bg" aria-hidden="true">
+    <div class="xg-grid"></div>
+    <div class="xg-noise"></div>
+    <div class="xg-orbit xg-orbit-a"></div>
+    <div class="xg-orbit xg-orbit-b"></div>
+  </div>
+
+  <div id="scannerCursor" class="scanner-cursor" aria-hidden="true">
+    <span></span>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand-mark" href="#top" aria-label="象构研究所首页">
+      <span class="brand-emblem" data-bind="logoText">象构</span>
+      <span class="brand-copy">
+        <strong data-bind="siteName">象构研究所</strong>
+        <small data-bind="tagline">用影像解构世界</small>
+      </span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#projects">结构档案</a>
+      <a href="#columns">栏目入口</a>
+      <a href="#process">制作方式</a>
+      <a href="admin.html">后台控制台</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section reveal" id="hero">
+      <div class="hero-copy">
+        <p class="terminal-line"><span class="dot"></span><span id="heroEyebrow">XG ARCHIVE TERMINAL / 结构档案终端</span></p>
+        <h1 id="heroTitle">把复杂世界，拆给你看。</h1>
+        <p class="hero-subtitle" id="heroSubtitle">象构研究所，用 3D 影像拆解古代工程、历史空间、城防结构和复杂系统。</p>
+        <div class="hero-actions">
+          <a class="xg-button primary magnetic" id="heroPrimary" href="#projects">进入档案库</a>
+          <a class="xg-button ghost magnetic" id="heroSecondary" href="#process">查看制作流程</a>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+
+      <div class="hero-stage-wrap" id="heroStageWrap">
+        <div class="hero-stage parallax-card" id="heroStage">
+          <div class="stage-scan"></div>
+          <div class="stage-layer stage-grid"></div>
+          <div class="stage-layer stage-rings"></div>
+          <div class="stage-core">
+            <div class="gate-model">
+              <div class="gate-top"></div>
+              <div class="gate-left"></div>
+              <div class="gate-right"></div>
+              <div class="gate-door"></div>
+              <div class="gate-courtyard"></div>
+              <div class="route-line route-a"></div>
+              <div class="route-line route-b"></div>
+              <div class="control-field"></div>
+            </div>
+          </div>
+          <div class="stage-title">
+            <small>ACTIVE FILE</small>
+            <strong id="visualTitle">WENGCHENG DEFENSE</strong>
+            <span id="visualSubtitle">城门入口 · 护门空间 · 分段封锁</span>
+          </div>
+          <div id="floatingLabels"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="sectionsRoot"></div>
+  </main>
+
+  <footer class="site-footer reveal">
+    <div>
+      <strong data-bind="siteName">象构研究所</strong>
+      <p data-bind="footer">© 2026 象构研究所｜用影像解构世界</p>
+    </div>
+    <a href="#top" class="back-top magnetic">返回顶部 ↑</a>
+  </footer>
+
+  <script src="data/site-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

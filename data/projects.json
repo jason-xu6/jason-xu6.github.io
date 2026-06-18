@@ -1,0 +1,82 @@
+[
+  {
+    "enabled": true,
+    "id": "xg-archive-004",
+    "code": "XG-ARCHIVE-004",
+    "title": "瓮城防御",
+    "subtitle": "古代城门为什么要设计瓮城？",
+    "category": "象构古工档案",
+    "status": "制作中",
+    "summary": "用 3D 结构动画解释：瓮城如何把城门入口变成一段可控制、可阻隔、可压缩的防御空间。",
+    "tags": [
+      "城防",
+      "古代工程",
+      "结构推演"
+    ],
+    "cover": "",
+    "size": "large",
+    "style": "archive",
+    "hover": "archive-open",
+    "link": "#"
+  },
+  {
+    "enabled": true,
+    "id": "xg-archive-003",
+    "code": "XG-ARCHIVE-003",
+    "title": "一次性塑料餐盒",
+    "subtitle": "PET / PS / PP 三种餐盒结构认知",
+    "category": "工作流验证",
+    "status": "已完成",
+    "summary": "用三个透明盒子拆解塑料编号、材质差异和使用边界。",
+    "tags": [
+      "生活器物",
+      "材料",
+      "3D科普"
+    ],
+    "cover": "",
+    "size": "normal",
+    "style": "outline",
+    "hover": "scan",
+    "link": "#"
+  },
+  {
+    "enabled": true,
+    "id": "xg-archive-002",
+    "code": "XG-ARCHIVE-002",
+    "title": "打火机点火",
+    "subtitle": "一按就着的结构过程",
+    "category": "工作流验证",
+    "status": "待发布",
+    "summary": "用爆炸图和气流路径解释打火机点火过程。",
+    "tags": [
+      "机械结构",
+      "小器物",
+      "流程验证"
+    ],
+    "cover": "",
+    "size": "normal",
+    "style": "glow",
+    "hover": "image-zoom",
+    "link": "#"
+  },
+  {
+    "enabled": true,
+    "id": "xg-archive-001",
+    "code": "XG-ARCHIVE-001",
+    "title": "保温杯为什么保温",
+    "subtitle": "热传导、对流和辐射的可视化解释",
+    "category": "工作流验证",
+    "status": "待发布",
+    "summary": "用剖面动画解释真空层、镀银反射和内胆材质。",
+    "tags": [
+      "热学",
+      "生活器物",
+      "结构剖面"
+    ],
+    "cover": "",
+    "size": "wide",
+    "style": "solid",
+    "hover": "archive-open",
+    "link": "#"
+  }
+]
