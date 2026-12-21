@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="XG LABS">
+  <rect x="2" y="2" width="60" height="60" rx="6" fill="#111214" stroke="#2F333B" stroke-width="2"/>
+  <rect x="44" y="10" width="10" height="10" rx="1" fill="#FF4800"/>
+  <path d="M12 10H18M12 10V16M12 54H18M12 54V48M52 54H46M52 54V48" stroke="#5A5D64" stroke-width="1.5" fill="none"/>
+  <text x="12" y="45" fill="#F2F2EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" font-weight="700" letter-spacing="-1.5">XG</text>
+</svg>
