@@ -1,92 +1,350 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>象构研究所｜象主题互动档案终端</title>
-  <meta name="description" content="象构研究所官方网站：无脸 3D 科普、工程解构、历史结构推演、古工结构解释视频。" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XG LABS｜AI × 3D 实时交互工程实验室 — xianggou.studio</title>
+  <meta name="description" content="XG LABS (xianggou.studio) 专注 AI 驱动的实时 WebGL 3D 交互引擎与可视化可配置交付。" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <div class="xg-bg" aria-hidden="true">
-    <div class="xg-grid"></div>
-    <div class="xg-noise"></div>
-    <div class="xg-orbit xg-orbit-a"></div>
-    <div class="xg-orbit xg-orbit-b"></div>
-  </div>
-
-  <div id="scannerCursor" class="scanner-cursor" aria-hidden="true">
-    <span></span>
-  </div>
-
+<body data-font="engineering">
   <header class="site-header" id="top">
-    <a class="brand-mark" href="#top" aria-label="象构研究所首页">
-      <span class="brand-emblem" data-bind="logoText">象构</span>
-      <span class="brand-copy">
-        <strong data-bind="siteName">象构研究所</strong>
-        <small data-bind="tagline">用影像解构世界</small>
-      </span>
-    </a>
-    <nav class="main-nav" id="mainNav">
-      <a href="#projects">结构档案</a>
-      <a href="#columns">栏目入口</a>
-      <a href="#process">制作方式</a>
-      <a href="admin.html">后台控制台</a>
-    </nav>
+    <div class="container header-inner">
+      <a href="#workbench" class="brand" aria-label="首页">
+        <span class="brand-mark" aria-hidden="true">XG</span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand-name>XG LABS</span>
+          <span class="brand-sub mono" data-brand-sub>XIANGGOU.STUDIO</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" id="desktopNav" aria-label="主导航"></nav>
+
+      <div class="header-actions">
+        <a href="admin.html" class="cms-header-btn" id="cmsEntryBtn" title="可视化配置后台 (Alt+Shift+C)">
+          <span>⚙</span><span class="cms-txt">配置后台</span>
+        </a>
+        <a href="https://xianglook.com" class="btn btn-primary btn-sm header-cta" data-xianglook-cta>进入 XiangLook ↗</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="打开菜单">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="2" y1="4.5" x2="16" y2="4.5"/>
+            <line x1="2" y1="9" x2="16" y2="9"/>
+            <line x1="2" y1="13.5" x2="16" y2="13.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main>
-    <section class="hero-section reveal" id="hero">
-      <div class="hero-copy">
-        <p class="terminal-line"><span class="dot"></span><span id="heroEyebrow">XG ARCHIVE TERMINAL / 结构档案终端</span></p>
-        <h1 id="heroTitle">把复杂世界，拆给你看。</h1>
-        <p class="hero-subtitle" id="heroSubtitle">象构研究所，用 3D 影像拆解古代工程、历史空间、城防结构和复杂系统。</p>
-        <div class="hero-actions">
-          <a class="xg-button primary magnetic" id="heroPrimary" href="#projects">进入档案库</a>
-          <a class="xg-button ghost magnetic" id="heroSecondary" href="#process">查看制作流程</a>
-        </div>
-        <div class="hero-stats" id="heroStats"></div>
+    <!-- 01 FULL-BLEED CINEMATIC WEBGL HERO -->
+    <section id="workbench" class="hero-full">
+      <div class="webgl-stage" aria-label="实时 WebGL 3D 交互舞台">
+        <canvas id="cadWebGL" class="webgl-canvas"></canvas>
+        <canvas id="cadHud" class="hud-canvas" aria-hidden="true"></canvas>
       </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-      <div class="hero-stage-wrap" id="heroStageWrap">
-        <div class="hero-stage parallax-card" id="heroStage">
-          <div class="stage-scan"></div>
-          <div class="stage-layer stage-grid"></div>
-          <div class="stage-layer stage-rings"></div>
-          <div class="stage-core">
-            <div class="gate-model">
-              <div class="gate-top"></div>
-              <div class="gate-left"></div>
-              <div class="gate-right"></div>
-              <div class="gate-door"></div>
-              <div class="gate-courtyard"></div>
-              <div class="route-line route-a"></div>
-              <div class="route-line route-b"></div>
-              <div class="control-field"></div>
+      <div class="container hero-foreground">
+        <div class="hero-top-grid">
+          <div class="hero-copy-float interactive-zone">
+            <div class="hero-eyebrow">
+              <span class="line-bar"></span>
+              <span id="heroEyebrow">WEBGL 2.0 × AI // SPATIAL ENGINEERING</span>
+            </div>
+            <h1 class="hero-h1" id="heroH1">
+              <span class="line-soft">让复杂结构，</span>
+              <span class="line-bold">在浏览器中实时拆解。</span>
+            </h1>
+            <p class="hero-lead" id="heroLead"></p>
+            <div class="hero-cta-row">
+              <a href="https://xianglook.com" class="btn btn-primary" id="heroPrimaryCta" data-xianglook-cta>试用 XiangLook 3D 课件 ↗</a>
+              <a href="#contact" class="btn" id="heroSecondaryCta">预约 B 端项目定制 ↓</a>
+            </div>
+            <div class="hero-metrics" id="heroMetrics"></div>
+          </div>
+
+          <div class="hero-right-hud interactive-zone">
+            <div class="hero-telemetry-bar glass-panel">
+              <span>ROT <b id="telRot">27°/327°</b></span>
+              <span class="sep">|</span>
+              <span>SCAN <b id="telScan">0.0mm</b></span>
+              <span class="sep">|</span>
+              <span><b id="telFps">60 FPS</b></span>
+            </div>
+            <div class="cam-pill glass-panel" aria-label="视角控制">
+              <button type="button" id="camAutoBtn" class="cam-btn is-active" title="自动旋转">AUTO</button>
+              <button type="button" id="camZoomOut" class="cam-btn" title="缩小">−</button>
+              <button type="button" id="camZoomIn" class="cam-btn" title="放大">+</button>
+              <button type="button" id="camReset" class="cam-btn" title="重置视角">RST</button>
             </div>
           </div>
-          <div class="stage-title">
-            <small>ACTIVE FILE</small>
-            <strong id="visualTitle">WENGCHENG DEFENSE</strong>
-            <span id="visualSubtitle">城门入口 · 护门空间 · 分段封锁</span>
+        </div>
+
+        <div class="hero-bottom-area">
+          <!-- Collapsible AI Part Inspector (default 1-line pill) -->
+          <div class="ai-panel-wrap interactive-zone">
+            <button type="button" class="ai-pill-toggle" id="aiPillToggle" aria-expanded="false">
+              <span class="dot"></span>
+              <span id="aiPillLabel">P-02 · 太阳涡轮核心</span>
+              <span class="mono">AI 解构 ↗</span>
+            </button>
+            <div class="ai-card-expanded glass-panel" id="aiCardExpanded">
+              <div class="ai-head">
+                <div class="ai-badge-row">
+                  <span class="part-tag" id="aiPartId">P-02</span>
+                  <span class="part-name" id="aiPartName">太阳涡轮核心</span>
+                </div>
+                <button type="button" class="ai-close-mini" id="aiCloseMini" aria-label="收起 AI 面板">×</button>
+              </div>
+              <div class="ai-body" id="aiPartBody"></div>
+              <div class="ai-foot">
+                <div class="part-chips" id="partChips" aria-label="选择零件"></div>
+                <div class="ai-btns">
+                  <button type="button" class="ai-ask-btn" data-ask-mode="difficulty">难点拆解</button>
+                  <button type="button" class="ai-ask-btn" data-ask-mode="exam">教学考点</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div id="floatingLabels"></div>
+
+          <!-- Minimal Single-Row Floating Hardware Dock -->
+          <div class="single-dock glass-panel interactive-zone">
+            <div class="wb-models" id="wbModelsBar" role="tablist" aria-label="切换 3D 装配模型"></div>
+            <div class="dock-divider" aria-hidden="true"></div>
+            <div class="explode-wrap">
+              <label for="explodeSlider" class="explode-lbl">EXPLODE<span id="explodeReadout">40%</span></label>
+              <input id="explodeSlider" class="cad-slider" type="range" min="0" max="100" value="40" />
+            </div>
+            <div class="dock-divider" aria-hidden="true"></div>
+            <div class="segmented" role="group" aria-label="着色渲染模式">
+              <button type="button" data-render-mode="solid" class="is-active">METAL</button>
+              <button type="button" data-render-mode="cad">CAD</button>
+              <button type="button" data-render-mode="xray">X-RAY</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <div id="sectionsRoot"></div>
+    <!-- 02 FLAGSHIP: XIANG-LOOK 60:40 THEATER -->
+    <section id="xianglook" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow" id="xianglookEyebrow">02 / FLAGSHIP PLATFORM</div>
+            <h2 class="section-title" id="xianglookTitle"></h2>
+          </div>
+          <p class="section-desc" id="xianglookDesc"></p>
+        </div>
+
+        <div class="theater-grid">
+          <div class="theater-stage spotlight-card">
+            <div class="showcase-media">
+              <img id="xianglookShowcaseImg" src="assets/xianglook-stage.webp" alt="XiangLook 光学剖面 3D 渲染" />
+              <div class="scan-overlay" aria-hidden="true"></div>
+              <span class="media-badge" id="xlMediaBadge">OPTICAL CUTAWAY // INTERACTIVE ENGINE</span>
+            </div>
+            <div class="pipeline-area">
+              <div class="pipeline-tabs" id="pipelineTabs" role="tablist"></div>
+              <div class="stage-text" id="pipelineStageText"></div>
+            </div>
+          </div>
+
+          <div class="flagship-info spotlight-card">
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <div class="chip-row">
+                <span class="chip chip-cyan" id="xlDomainChip">XIANGLOOK.COM</span>
+                <span class="chip chip-accent" id="xianglookStatusBadge">BETA // 备案审核中</span>
+              </div>
+              <p class="flagship-lead" id="xlLead"></p>
+              <div class="spec-list" id="xlSpecsList"></div>
+            </div>
+            <div class="hero-cta-row">
+              <a href="https://xianglook.com" class="btn btn-primary" id="xlPrimaryCta" data-xianglook-cta>前往体验 ↗</a>
+              <a href="#contact" class="btn" id="xlSecondaryCta">获取机构试用方案</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 SOLUTIONS (DYNAMIC COUNT SMART GRID) -->
+    <section id="solutions" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow" id="solutionsEyebrow">03 / VERTICAL SOLUTIONS</div>
+            <h2 class="section-title" id="solutionsTitle"></h2>
+          </div>
+          <p class="section-desc" id="solutionsDesc"></p>
+        </div>
+        <div class="solutions-grid" id="solutionsGrid" data-count="3"></div>
+      </div>
+    </section>
+
+    <!-- 04 LABS (INTERACTIVE INDEX + LIVE BLUEPRINT) -->
+    <section id="labs" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow" id="labsEyebrow">04 / LIVE WEBGL INDEX</div>
+            <h2 class="section-title" id="labsTitle"></h2>
+          </div>
+          <p class="section-desc" id="labsDesc"></p>
+        </div>
+        <div class="labs-index-layout">
+          <div class="lab-list" id="labIndexList"></div>
+          <div class="lab-preview-panel spotlight-card" id="labBlueprintPanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 WORKFLOW (OPTICAL PROGRESS RAIL) -->
+    <section id="workflow" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow" id="workflowEyebrow">05 / OPTICAL PIPELINE</div>
+            <h2 class="section-title" id="workflowTitle"></h2>
+          </div>
+          <p class="section-desc" id="workflowDesc"></p>
+        </div>
+        <div class="rail-wrap">
+          <div class="rail-line" aria-hidden="true"></div>
+          <div class="rail-grid" id="workflowGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 CONTACT -->
+    <section id="contact" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow" id="contactEyebrow">06 / CONTACT &amp; BRIEF</div>
+            <h2 class="section-title" id="contactTitle"></h2>
+          </div>
+          <p class="section-desc" id="contactDesc"></p>
+        </div>
+        <div class="contact-grid">
+          <div class="channel-cards" id="channelCards"></div>
+          <div class="brief-panel spotlight-card">
+            <div class="mono" style="font-size:11.5px;font-weight:700;color:var(--cyan);letter-spacing:0.08em;">QUICK BRIEF GENERATOR // 快速需求模板</div>
+            <div class="brief-chips" id="briefChips" role="group"></div>
+            <pre class="brief-preview" id="briefPreview"></pre>
+            <div class="brief-actions">
+              <button type="button" id="copyEmailBtn" class="btn btn-primary">复制邮箱地址</button>
+              <button type="button" id="copyBriefBtn" class="btn">复制需求模板</button>
+              <button type="button" id="openWechatBtn" class="btn">微信对接入口</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer reveal">
-    <div>
-      <strong data-bind="siteName">象构研究所</strong>
-      <p data-bind="footer">© 2026 象构研究所｜用影像解构世界</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink);" data-brand-name>XG LABS</strong>
+        <span> // </span><span data-brand-sub>XIANGGOU.STUDIO</span>
+        <span> · </span><span data-version>V2.1 // WEBGL</span>
+      </div>
+      <div class="footer-links">
+        <a href="admin.html" id="footerCmsLink">⚙ CMS 后台配置</a>
+        <a href="https://xianglook.com" data-xianglook-cta>XiangLook ↗</a>
+        <a href="#top">返回顶部 ↑</a>
+      </div>
     </div>
-    <a href="#top" class="back-top magnetic">返回顶部 ↑</a>
   </footer>
 
-  <script src="data/site-data.js"></script>
-    <script src="js/app.js"></script>
+  <!-- Shown only when browsing unsaved localStorage draft outside admin iframe -->
+  <div class="draft-banner" id="draftBanner">
+    <span>本地草稿预览中</span>
+    <button type="button" id="exitDraftBtn">还原线上版</button>
+  </div>
+
+  <!-- Drawers & Modals -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="移动端导航">
+    <div class="drawer-top">
+      <span class="mono" style="font-weight:700;" data-brand-name>XG LABS</span>
+      <button type="button" class="icon-close" id="mobileDrawerClose" aria-label="关闭菜单">×</button>
+    </div>
+    <nav class="mobile-nav-list" id="mobileNavList"></nav>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
+      <a href="admin.html" class="btn btn-block">⚙ 可视化配置后台</a>
+      <a href="https://xianglook.com" class="btn btn-primary btn-block" data-xianglook-cta>进入 XiangLook ↗</a>
+    </div>
+  </aside>
+
+  <aside class="spec-drawer" id="specDrawer" aria-hidden="true" aria-label="实验样板工程卷宗">
+    <div class="drawer-top">
+      <div>
+        <div class="mono" id="drawerCode" style="font-size:12px;color:var(--cyan);font-weight:700;"></div>
+        <h3 id="drawerTitle" style="margin:6px 0 0;font-size:22px;line-height:1.25;"></h3>
+      </div>
+      <button type="button" class="icon-close" id="specDrawerClose" aria-label="关闭卷宗">×</button>
+    </div>
+    <p id="drawerSummary" style="margin:0;font-size:14px;color:var(--ink-muted);line-height:1.7;font-weight:300;"></p>
+    <div class="drawer-spec-grid" id="drawerSpecs"></div>
+    <div>
+      <div class="mono" style="font-size:11.5px;font-weight:700;color:var(--ink-muted);margin-bottom:8px;">ASSEMBLY BREAKDOWN // 部件清单</div>
+      <div class="drawer-parts-list" id="drawerParts"></div>
+    </div>
+    <div style="margin-top:auto;padding-top:12px;">
+      <button type="button" id="drawerLoadWorkbenchBtn" class="btn btn-primary btn-block">载入 WebGL 舞台实时拆解 ↗</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="xianglookModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="xlModalTitle">
+    <div class="modal-card">
+      <div class="drawer-top" style="padding-bottom:12px;">
+        <div>
+          <span class="chip chip-accent">XIANGLOOK // BETA</span>
+          <h3 id="xlModalTitle" style="margin:8px 0 0;font-size:20px;">即将正式开放 · 预约内部体验</h3>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="xianglookModal" aria-label="关闭弹窗">×</button>
+      </div>
+      <p id="xianglookFilingNote" style="margin:0;font-size:14px;color:var(--ink-muted);line-height:1.7;"></p>
+      <div class="mono" style="padding:12px;background:var(--surface);border:1px solid var(--line);font-size:12px;color:var(--ink);">
+        STATUS: NON-PUBLIC STAGING<br />
+        EMAIL: <span data-email-text>contact@xianggou.studio</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" id="modalCopyEmailBtn" class="btn btn-primary" style="flex:1;">复制预约邮箱</button>
+        <a id="xianglookDirectLink" href="https://xianglook.com" target="_blank" rel="noopener noreferrer" class="btn">仍尝试访问 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="wechatModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wxModalTitle">
+    <div class="modal-card">
+      <div class="drawer-top" style="padding-bottom:12px;">
+        <div>
+          <span class="chip chip-cyan">WECHAT // CHANNEL</span>
+          <h3 id="wxModalTitle" style="margin:8px 0 0;font-size:20px;">微信商务对接入口</h3>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="wechatModal" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-qr-box" id="wechatQrBox"></div>
+      <p style="margin:0;font-size:13px;color:var(--ink-muted);line-height:1.65;">
+        当前亦可直接发送需求模板至 <strong class="mono" style="color:var(--cyan);" data-email-text>contact@xianggou.studio</strong>，我们将第一时间回传对接微信号。
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/data-store.js"></script>
+  <script src="js/webgl-engine.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

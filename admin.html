@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XG LABS // 可视化配置台</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <header class="cms-top">
+    <div class="cms-brand">
+      <span class="cms-mark">XG</span>
+      <div>
+        <div class="cms-title">可视化配置后台</div>
+        <div class="cms-sub mono">SCHEMA CMS // <span id="saveState">已同步本地草稿</span></div>
+      </div>
+    </div>
+
+    <div class="cms-top-actions">
+      <div class="vp-switch" role="group" aria-label="预览视口">
+        <button type="button" data-vp="desktop" class="is-active">桌面 1280</button>
+        <button type="button" data-vp="mobile">手机 390</button>
+      </div>
+      <button type="button" class="btn btn-sm" id="btnReloadPreview">刷新预览</button>
+      <button type="button" class="btn btn-sm" id="btnExportQuick">导出 JSON</button>
+      <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">打开主站 ↗</a>
+    </div>
+  </header>
+
+  <div class="cms-shell">
+    <!-- Left Editor Column -->
+    <aside class="cms-editor">
+      <nav class="cms-tabs" id="cmsTabs" role="tablist" aria-label="配置模块">
+        <button type="button" class="cms-tab is-active" data-tab="site"><span>01</span>全局</button>
+        <button type="button" class="cms-tab" data-tab="hero"><span>02</span>首屏</button>
+        <button type="button" class="cms-tab" data-tab="xianglook"><span>03</span>产品</button>
+        <button type="button" class="cms-tab" data-tab="solutions"><span>04</span>业务</button>
+        <button type="button" class="cms-tab" data-tab="labs"><span>05</span>样板</button>
+        <button type="button" class="cms-tab" data-tab="flow"><span>06</span>流程</button>
+        <button type="button" class="cms-tab" data-tab="publish"><span>07</span>发布</button>
+      </nav>
+      <div class="cms-pane" id="cmsPane"></div>
+    </aside>
+
+    <!-- Right Live Preview Column -->
+    <main class="cms-preview-area">
+      <div class="preview-frame-wrap" id="previewWrap" data-vp="desktop">
+        <iframe id="previewFrame" src="index.html?preview=draft" title="XG LABS 实时预览"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="cmsToast" role="status" aria-live="polite"></div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/data-store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
